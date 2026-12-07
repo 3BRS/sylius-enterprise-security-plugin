@@ -3,6 +3,13 @@
 Notable changes to `3brs/sylius-enterprise-security-plugin`. Follows
 [Keep a Changelog](https://keepachangelog.com/) and [SemVer](https://semver.org/).
 
+## [1.2.1] - 2026-12-07
+
+### Fixed
+- **Twig 3.30 and newer can be installed.** The conflict excludes only Twig 3.29. Its
+  `TemplateWrapper::unwrap()` requires the environment, which `sylius/mailer-bundle` 2.2.0 does not
+  pass. Twig 3.30 made the argument optional and `sylius/mailer-bundle` 2.2.1 passes it.
+
 ## [1.2.0] - 2026-10-12
 
 ### Added
@@ -211,6 +218,7 @@ First stable release. Sixteen security features for Sylius, each with its own gu
 
 PHP 8.3+, Sylius 2.1 or 2.2, Symfony 6.4 or 7.4.
 
+[1.2.1]: https://github.com/3BRS/sylius-enterprise-security-plugin/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/3BRS/sylius-enterprise-security-plugin/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/3BRS/sylius-enterprise-security-plugin/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/3BRS/sylius-enterprise-security-plugin/releases/tag/v1.0.0
