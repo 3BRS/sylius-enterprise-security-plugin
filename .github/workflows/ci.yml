@@ -144,6 +144,16 @@ jobs:
                     composer require --dev "behat/behat:^3.34" --no-interaction --no-update --no-scripts
                     (cd tests/Application && npm pkg set "devDependencies.@symfony/webpack-encore=^5.0.1")
 
+            # Composer refuses every Sylius 2.1 release over its security advisories; 2.1.17 is the last one.
+            # Its admin and shop assets allow webpack 5.112+, where @symfony/stimulus-bridge cannot find
+            # LoaderDependency. Sylius 2.2.12+ caps webpack below 5.109.
+            -   name: Pin Sylius 2.1.17
+                if: matrix.sylius == '2.1'
+                run: |
+                    composer require "sylius/sylius:2.1.17" --no-interaction --no-update --no-scripts
+                    composer config --json policy.advisories.ignore '["sylius/sylius"]'
+                    (cd tests/Application && npm pkg set "resolutions.webpack=>=5.72 <5.109")
+
             # sylius/fixtures-bundle 1.10 (Sylius 2.3) uses Monolog\Level, which only Monolog 3 has
             -   name: Require Monolog 3
                 if: matrix.sylius == '2.3'
