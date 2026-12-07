@@ -168,6 +168,12 @@ jobs:
                       "api-platform/validator:${{ matrix.api_platform }}"
 
             -   name: Install dependencies (prefer ${{ matrix.prefer }})
+                env:
+                    # Composer 2.9+ leaves out versions with security advisories, which would raise the
+                    # lowest versions and leave no Sylius 2.1 release to install.
+                    # Composer 2.10+ reads COMPOSER_NO_BLOCKING, 2.9.2+ reads COMPOSER_NO_SECURITY_BLOCKING.
+                    COMPOSER_NO_BLOCKING: "1"
+                    COMPOSER_NO_SECURITY_BLOCKING: "1"
                 run: composer update --prefer-${{ matrix.prefer }} --no-interaction --no-scripts
 
             -   name: Run post-install scripts
@@ -288,6 +294,12 @@ jobs:
                 run: composer require --dev "monolog/monolog:^3.0" --no-interaction --no-update --no-scripts
 
             -   name: Install dependencies (prefer ${{ matrix.prefer }})
+                env:
+                    # Composer 2.9+ leaves out versions with security advisories, which would raise the
+                    # lowest versions and leave no Sylius 2.1 release to install.
+                    # Composer 2.10+ reads COMPOSER_NO_BLOCKING, 2.9.2+ reads COMPOSER_NO_SECURITY_BLOCKING.
+                    COMPOSER_NO_BLOCKING: "1"
+                    COMPOSER_NO_SECURITY_BLOCKING: "1"
                 run: composer update --prefer-${{ matrix.prefer }} --no-interaction --no-scripts
 
             -   name: Run post-install scripts
